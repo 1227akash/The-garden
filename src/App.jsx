@@ -9,11 +9,39 @@ import { setAmbience } from './audio/ambience'
 import { REEL, reel } from './night/tod'
 import { ReelOverlay } from './night/Reel'
 
-// ?q=low | medium | high (default high). Lower it on laptops with integrated graphics.
-const quality = new URLSearchParams(window.location.search).get('q') || 'high'
+import { useValley } from './store'
+
+// Adaptive quality: mobile defaults to 'medium' for smooth 60-120fps; desktop defaults to 'high'
+const isMobile = typeof window !== 'undefined' && (window.innerWidth < 768 || /Mobi|Android/i.test(navigator.userAgent))
+const quality = new URLSearchParams(window.location.search).get('q') || (isMobile ? 'medium' : 'high')
+
+const glassBtn = {
+  padding: '8px 14px',
+  borderRadius: 999,
+  border: '1px solid rgba(255, 255, 255, 0.24)',
+  background: 'rgba(255, 255, 255, 0.1)',
+  color: '#fff',
+  fontFamily: 'Manrope, sans-serif',
+  fontSize: 12.5,
+  fontWeight: 600,
+  backdropFilter: 'blur(12px)',
+  WebkitBackdropFilter: 'blur(12px)',
+  cursor: 'pointer',
+  display: 'inline-flex',
+  alignItems: 'center',
+  gap: 6,
+  boxShadow: '0 4px 16px rgba(0, 0, 0, 0.2)',
+}
 
 export default function App() {
   const [exploring, setExploring] = useState(false)
+  const { sound, set } = useValley()
+
+  const toggleSound = () => {
+    const next = !sound
+    setAmbience(next)
+    set({ sound: next })
+  }
 
   useEffect(() => {
     setAmbience(true)
@@ -34,7 +62,7 @@ export default function App() {
       <Canvas
         frameloop="always"
         shadows
-        dpr={[1, quality === 'low' ? 1.25 : 1.75]}
+        dpr={[1, quality === 'low' ? 1 : quality === 'medium' ? 1.25 : 1.5]}
         gl={{ preserveDrawingBuffer: REEL, antialias: false, powerPreference: 'high-performance', toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 1.05 }}
         camera={{ fov: 55, near: 0.05, far: 2000, position: [26, 46, 118] }}
       >
@@ -56,53 +84,25 @@ export default function App() {
       </Canvas>
       </div>
       {exploring && <TouchSparkles />}
-      {!exploring && (
-        <button
-          onClick={() => setExploring(true)}
-          style={{
-            position: 'fixed',
-            bottom: 24,
-            right: 20,
-            zIndex: 60,
-            padding: '10px 18px',
-            borderRadius: 999,
-            border: '1px solid rgba(255,255,255,0.28)',
-            background: 'rgba(10, 12, 18, 0.55)',
-            color: '#fff',
-            fontFamily: 'Manrope, sans-serif',
-            fontSize: 13,
-            fontWeight: 600,
-            backdropFilter: 'blur(8px)',
-            cursor: 'pointer',
-          }}
-        >
-          Explore Garden →
+      <div style={{ position: 'fixed', top: 16, right: 16, zIndex: 70, display: 'flex', alignItems: 'center', gap: 10 }}>
+        <button onClick={toggleSound} style={glassBtn} aria-pressed={sound}>
+          {sound ? '🔊 Sound On' : '🔇 Sound Off'}
         </button>
-      )}
-      {exploring && (
         <button
-          onClick={() => { reel.t = 0; setExploring(false) }}
-          style={{
-            position: 'fixed',
-            bottom: 24,
-            left: 20,
-            zIndex: 60,
-            padding: '9px 16px',
-            borderRadius: 999,
-            border: '1px solid rgba(255,255,255,0.28)',
-            background: 'rgba(10, 12, 18, 0.55)',
-            color: '#fff',
-            fontFamily: 'Manrope, sans-serif',
-            fontSize: 13,
-            fontWeight: 600,
-            backdropFilter: 'blur(8px)',
-            cursor: 'pointer',
+          onClick={() => {
+            if (exploring) {
+              reel.t = 0
+              setExploring(false)
+            } else {
+              setExploring(true)
+            }
           }}
+          style={glassBtn}
         >
-          ▶ Auto View
+          {exploring ? '▶ Auto View' : 'Explore Garden →'}
         </button>
-      )}
-      {!exploring && REEL ? <ReelOverlay /> : <Overlay />}
+      </div>
+      {!exploring && REEL && <ReelOverlay />}
     </>
   )
 }
