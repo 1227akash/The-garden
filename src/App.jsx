@@ -34,7 +34,7 @@ const glassBtn = {
 }
 
 export default function App() {
-  const [exploring, setExploring] = useState(false)
+  const [mode, setMode] = useState('reel') // 'reel' | 'done' | 'explore'
   const { sound, set } = useValley()
 
   const toggleSound = () => {
@@ -51,10 +51,10 @@ export default function App() {
   }, [])
 
   useEffect(() => {
-    if (exploring) return
-    const timer = setTimeout(() => setExploring(true), 20000)
+    if (mode !== 'reel') return
+    const timer = setTimeout(() => setMode('done'), 20000)
     return () => clearTimeout(timer)
-  }, [exploring])
+  }, [mode])
 
   return (
     <>
@@ -68,7 +68,7 @@ export default function App() {
       >
         <Suspense fallback={null}>
           <World quality={quality} />
-          {exploring && (
+          {mode === 'explore' && (
             <OrbitControls
               enableDamping
               dampingFactor={0.05}
@@ -83,26 +83,23 @@ export default function App() {
         </Suspense>
       </Canvas>
       </div>
-      {exploring && <TouchSparkles />}
-      <div style={{ position: 'fixed', top: 16, right: 16, zIndex: 70, display: 'flex', alignItems: 'center', gap: 10 }}>
-        <button onClick={toggleSound} style={glassBtn} aria-pressed={sound}>
-          {sound ? '🔊 Sound On' : '🔇 Sound Off'}
-        </button>
-        <button
-          onClick={() => {
-            if (exploring) {
-              reel.t = 0
-              setExploring(false)
-            } else {
-              setExploring(true)
-            }
-          }}
-          style={glassBtn}
-        >
-          {exploring ? '▶ Auto View' : 'Explore Garden →'}
-        </button>
-      </div>
-      {!exploring && REEL && <ReelOverlay />}
+      {mode === 'explore' && <TouchSparkles />}
+      {mode !== 'reel' && (
+        <div style={{ position: 'fixed', top: 16, right: 16, left: 16, zIndex: 70, display: 'flex', justifyContent: 'flex-end', flexWrap: 'wrap', gap: 8 }}>
+          <button onClick={toggleSound} style={glassBtn} aria-pressed={sound}>
+            {sound ? '🔊 Sound On' : '🔇 Sound Off'}
+          </button>
+          <button onClick={() => { reel.t = 0; setMode('reel') }} style={glassBtn}>
+            ▶ Play Reel
+          </button>
+          {mode !== 'explore' && (
+            <button onClick={() => setMode('explore')} style={glassBtn}>
+              🌸 Explore Garden
+            </button>
+          )}
+        </div>
+      )}
+      {mode === 'reel' && REEL && <ReelOverlay />}
     </>
   )
 }
