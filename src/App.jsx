@@ -5,6 +5,7 @@ import * as THREE from 'three'
 import World from './World'
 import Overlay from './ui/Overlay'
 import { TouchSparkles } from './ui/TouchSparkles'
+import { GardenLoader } from './ui/GardenLoader'
 import { setAmbience } from './audio/ambience'
 import { REEL, reel } from './night/tod'
 import { ReelOverlay } from './night/Reel'
@@ -84,6 +85,7 @@ export default function App() {
       </Canvas>
       </div>
       {mode === 'explore' && <TouchSparkles />}
+      <GardenLoader />
       {mode !== 'reel' && (
         <div style={{ position: 'fixed', top: 16, right: 16, left: 16, zIndex: 70, display: 'flex', justifyContent: 'flex-end', flexWrap: 'wrap', gap: 8 }}>
           <button onClick={toggleSound} style={glassBtn} aria-pressed={sound}>
