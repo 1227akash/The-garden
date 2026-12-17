@@ -5,7 +5,7 @@ import * as THREE from 'three'
 import World from './World'
 import Overlay from './ui/Overlay'
 import { TouchSparkles } from './ui/TouchSparkles'
-import { REEL } from './night/tod'
+import { REEL, reel } from './night/tod'
 import { ReelOverlay } from './night/Reel'
 
 // ?q=low | medium | high (default high). Lower it on laptops with integrated graphics.
@@ -15,9 +15,10 @@ export default function App() {
   const [exploring, setExploring] = useState(false)
 
   useEffect(() => {
+    if (exploring) return
     const timer = setTimeout(() => setExploring(true), 20000)
     return () => clearTimeout(timer)
-  }, [])
+  }, [exploring])
 
   return (
     <>
@@ -68,6 +69,29 @@ export default function App() {
           }}
         >
           Explore Garden →
+        </button>
+      )}
+      {exploring && (
+        <button
+          onClick={() => { reel.t = 0; setExploring(false) }}
+          style={{
+            position: 'fixed',
+            top: 18,
+            right: 18,
+            zIndex: 60,
+            padding: '9px 16px',
+            borderRadius: 999,
+            border: '1px solid rgba(255,255,255,0.28)',
+            background: 'rgba(10, 12, 18, 0.55)',
+            color: '#fff',
+            fontFamily: 'Manrope, sans-serif',
+            fontSize: 13,
+            fontWeight: 600,
+            backdropFilter: 'blur(8px)',
+            cursor: 'pointer',
+          }}
+        >
+          ▶ Auto View
         </button>
       )}
       {!exploring && REEL ? <ReelOverlay /> : <Overlay />}
