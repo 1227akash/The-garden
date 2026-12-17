@@ -46,9 +46,20 @@ export default function App() {
 
   useEffect(() => {
     setAmbience(true)
-    const unlock = () => { setAmbience(true); window.removeEventListener('pointerdown', unlock) }
+    const unlock = () => {
+      setAmbience(true)
+      window.removeEventListener('pointerdown', unlock)
+      window.removeEventListener('touchstart', unlock)
+      window.removeEventListener('keydown', unlock)
+    }
     window.addEventListener('pointerdown', unlock, { once: true, passive: true })
-    return () => window.removeEventListener('pointerdown', unlock)
+    window.addEventListener('touchstart', unlock, { once: true, passive: true })
+    window.addEventListener('keydown', unlock, { once: true, passive: true })
+    return () => {
+      window.removeEventListener('pointerdown', unlock)
+      window.removeEventListener('touchstart', unlock)
+      window.removeEventListener('keydown', unlock)
+    }
   }, [])
 
   useEffect(() => {
