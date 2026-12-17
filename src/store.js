@@ -5,7 +5,7 @@ export const useValley = create((set) => ({
   started: false,      // intro flight finished
   scrolled: 0,         // 0..1 journey progress (coarse, for the UI)
   focus: null,         // { name, latin, position } while exploring a flower
-  sound: false,
+  sound: true,
   set: (p) => set(p),
 }))
 

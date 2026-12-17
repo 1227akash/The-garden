@@ -5,6 +5,7 @@ import * as THREE from 'three'
 import World from './World'
 import Overlay from './ui/Overlay'
 import { TouchSparkles } from './ui/TouchSparkles'
+import { setAmbience } from './audio/ambience'
 import { REEL, reel } from './night/tod'
 import { ReelOverlay } from './night/Reel'
 
@@ -13,6 +14,13 @@ const quality = new URLSearchParams(window.location.search).get('q') || 'high'
 
 export default function App() {
   const [exploring, setExploring] = useState(false)
+
+  useEffect(() => {
+    setAmbience(true)
+    const unlock = () => { setAmbience(true); window.removeEventListener('pointerdown', unlock) }
+    window.addEventListener('pointerdown', unlock, { once: true, passive: true })
+    return () => window.removeEventListener('pointerdown', unlock)
+  }, [])
 
   useEffect(() => {
     if (exploring) return
