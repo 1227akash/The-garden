@@ -6,13 +6,21 @@ export function GardenLoader() {
   const [visible, setVisible] = useState(true)
   const [fading, setFading] = useState(false)
 
+  const [minDone, setMinDone] = useState(false)
+
   useEffect(() => {
-    if (!active && progress >= 100) {
-      const t1 = setTimeout(() => setFading(true), 250)
-      const t2 = setTimeout(() => setVisible(false), 1050)
+    const minT = setTimeout(() => setMinDone(true), 1800)
+    const maxT = setTimeout(() => { setFading(true); setTimeout(() => setVisible(false), 800) }, 6000)
+    return () => { clearTimeout(minT); clearTimeout(maxT) }
+  }, [])
+
+  useEffect(() => {
+    if (minDone && !active && progress >= 100) {
+      const t1 = setTimeout(() => setFading(true), 150)
+      const t2 = setTimeout(() => setVisible(false), 950)
       return () => { clearTimeout(t1); clearTimeout(t2) }
     }
-  }, [active, progress])
+  }, [minDone, active, progress])
 
   if (!visible) return null
 

@@ -12,9 +12,9 @@ import { ReelOverlay } from './night/Reel'
 
 import { useValley } from './store'
 
-// Adaptive quality: mobile defaults to 'low' for smooth 60-120fps; desktop defaults to 'medium'
+// Default to 'low' for smooth 60-120fps on all devices; pass ?q=medium or ?q=high for heavier detail
 const isMobile = typeof window !== 'undefined' && (window.innerWidth < 768 || /Mobi|Android/i.test(navigator.userAgent))
-const quality = new URLSearchParams(window.location.search).get('q') || (isMobile ? 'low' : 'medium')
+const quality = new URLSearchParams(window.location.search).get('q') || 'low'
 
 const glassBtn = {
   padding: '8px 14px',
