@@ -8,7 +8,7 @@ export const tod = {
   uBloomT: { value: 0 },          // seconds since the night flowers started to open
 }
 export const MOON = new THREE.Vector3(0.42, 0.3, -0.86).normalize()
-export const REEL = new URLSearchParams(window.location.search).has('reel')
+export const REEL = !new URLSearchParams(window.location.search).has('interactive')
 export const reel = { t: 0 }
 export const sm = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t) }
 
@@ -22,5 +22,5 @@ export function todAt(t) {
 }
 
 /** ?code: the reel layout with the scene on top and a code editor typing underneath */
-export const CODE = new URLSearchParams(window.location.search).has('code')
+export const CODE = REEL && !new URLSearchParams(window.location.search).has('nocode')
 export const SCENE_H = 860
