@@ -112,6 +112,7 @@ export function ReelCamera() {
   const { camera } = useThree()
   const v = useMemo(() => ({ p: new THREE.Vector3(), l: new THREE.Vector3() }), [])
   useFrame(() => {
+    if (!reel.active) return
     camPose(reel.t, v.p, v.l)
     camera.position.copy(v.p)
     camera.lookAt(v.l)

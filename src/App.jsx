@@ -89,11 +89,11 @@ export default function App() {
           <button onClick={toggleSound} style={glassBtn} aria-pressed={sound}>
             {sound ? '🔊 Sound On' : '🔇 Sound Off'}
           </button>
-          <button onClick={() => { reel.t = 0; setMode('reel') }} style={glassBtn}>
+          <button onClick={() => { reel.t = 0; reel.active = true; setMode('reel') }} style={glassBtn}>
             ▶ Play Reel
           </button>
           {mode !== 'explore' && (
-            <button onClick={() => setMode('explore')} style={glassBtn}>
+            <button onClick={() => { reel.active = false; setMode('explore') }} style={glassBtn}>
               🌸 Explore Garden
             </button>
           )}

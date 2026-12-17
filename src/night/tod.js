@@ -9,7 +9,7 @@ export const tod = {
 }
 export const MOON = new THREE.Vector3(0.42, 0.3, -0.86).normalize()
 export const REEL = !new URLSearchParams(window.location.search).has('interactive')
-export const reel = { t: 0 }
+export const reel = { t: 0, active: true }
 export const sm = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t) }
 
 // the colour grade turns daylight into moonlight with this tint (anything brighter than 1.0 keeps glowing)
