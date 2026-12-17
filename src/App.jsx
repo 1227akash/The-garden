@@ -84,8 +84,8 @@ export default function App() {
           onClick={() => { reel.t = 0; setExploring(false) }}
           style={{
             position: 'fixed',
-            top: 18,
-            right: 18,
+            bottom: 24,
+            left: 20,
             zIndex: 60,
             padding: '9px 16px',
             borderRadius: 999,
