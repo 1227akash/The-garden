@@ -11,9 +11,9 @@ import { ReelOverlay } from './night/Reel'
 
 import { useValley } from './store'
 
-// Adaptive quality: mobile defaults to 'medium' for smooth 60-120fps; desktop defaults to 'high'
+// Adaptive quality: mobile defaults to 'low' for smooth 60-120fps; desktop defaults to 'medium'
 const isMobile = typeof window !== 'undefined' && (window.innerWidth < 768 || /Mobi|Android/i.test(navigator.userAgent))
-const quality = new URLSearchParams(window.location.search).get('q') || (isMobile ? 'medium' : 'high')
+const quality = new URLSearchParams(window.location.search).get('q') || (isMobile ? 'low' : 'medium')
 
 const glassBtn = {
   padding: '8px 14px',
@@ -61,8 +61,8 @@ export default function App() {
       <div style={{ position: 'fixed', inset: 0 }}>
       <Canvas
         frameloop="always"
-        shadows
-        dpr={[1, quality === 'low' ? 1 : quality === 'medium' ? 1.25 : 1.5]}
+        shadows={!isMobile}
+        dpr={[1, isMobile ? 1 : 1.35]}
         gl={{ preserveDrawingBuffer: REEL, antialias: false, powerPreference: 'high-performance', toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 1.05 }}
         camera={{ fov: 55, near: 0.05, far: 2000, position: [26, 46, 118] }}
       >
