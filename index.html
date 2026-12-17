@@ -5,22 +5,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Bloom Valley</title>
   </head>
-  <body style="margin:0;background:#0b0e17;overflow:hidden;">
+  <body style="margin:0;background:#000;overflow:hidden;">
     <div id="root">
-      <div style="position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 45%,#1a162b 0%,#0b0e17 70%);color:#fff;font-family:system-ui,-apple-system,sans-serif;">
-        <div style="position:relative;width:64px;height:64px;animation:hg-spin 6s linear infinite;">
-          <span style="position:absolute;inset:0;border-radius:50% 0 50% 50%;background:linear-gradient(135deg,#ff85a1,#ffd166);opacity:.85;transform:rotate(0deg) scale(.65);filter:drop-shadow(0 0 10px #ff85a1);"></span>
-          <span style="position:absolute;inset:0;border-radius:50% 0 50% 50%;background:linear-gradient(135deg,#ff85a1,#ffd166);opacity:.85;transform:rotate(72deg) scale(.65);"></span>
-          <span style="position:absolute;inset:0;border-radius:50% 0 50% 50%;background:linear-gradient(135deg,#ff85a1,#ffd166);opacity:.85;transform:rotate(144deg) scale(.65);"></span>
-          <span style="position:absolute;inset:0;border-radius:50% 0 50% 50%;background:linear-gradient(135deg,#ff85a1,#ffd166);opacity:.85;transform:rotate(216deg) scale(.65);"></span>
-          <span style="position:absolute;inset:0;border-radius:50% 0 50% 50%;background:linear-gradient(135deg,#ff85a1,#ffd166);opacity:.85;transform:rotate(288deg) scale(.65);"></span>
-          <span style="position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px;border-radius:50%;background:#fff3b0;box-shadow:0 0 14px #ffd166;"></span>
+      <div style="position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#000;font-family:system-ui,-apple-system,sans-serif;">
+        <div>
+          <span style="display:inline-block;margin:0 6px;color:#fff;font-size:18px;letter-spacing:4px;animation:hg-blur 1.5s 0s infinite linear alternate;">L</span>
+          <span style="display:inline-block;margin:0 6px;color:#fff;font-size:18px;letter-spacing:4px;animation:hg-blur 1.5s .2s infinite linear alternate;">O</span>
+          <span style="display:inline-block;margin:0 6px;color:#fff;font-size:18px;letter-spacing:4px;animation:hg-blur 1.5s .4s infinite linear alternate;">A</span>
+          <span style="display:inline-block;margin:0 6px;color:#fff;font-size:18px;letter-spacing:4px;animation:hg-blur 1.5s .6s infinite linear alternate;">D</span>
+          <span style="display:inline-block;margin:0 6px;color:#fff;font-size:18px;letter-spacing:4px;animation:hg-blur 1.5s .8s infinite linear alternate;">I</span>
+          <span style="display:inline-block;margin:0 6px;color:#fff;font-size:18px;letter-spacing:4px;animation:hg-blur 1.5s 1s infinite linear alternate;">N</span>
+          <span style="display:inline-block;margin:0 6px;color:#fff;font-size:18px;letter-spacing:4px;animation:hg-blur 1.5s 1.2s infinite linear alternate;">G</span>
         </div>
-        <div style="margin-top:18px;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.75);animation:hg-pulse 1.8s ease-in-out infinite;">Blooming Garden…</div>
-        <style>
-          @keyframes hg-spin{to{transform:rotate(360deg)}}
-          @keyframes hg-pulse{0%,100%{opacity:.45}50%{opacity:1}}
-        </style>
+        <style>@keyframes hg-blur{0%{filter:blur(0px);opacity:1}100%{filter:blur(4px);opacity:.35}}</style>
       </div>
     </div>
     <script type="module" src="/src/main.jsx"></script>
