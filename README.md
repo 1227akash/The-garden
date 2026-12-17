@@ -1,61 +1,34 @@
-# 🌸 
+# 🌸 The Garden
 
-A 20-second 3D reel made **entirely with code**: React + Three.js (React Three Fiber).
+> *"she loves flowers… so I coded her a garden that never wilts"*
 
-- The camera spirals down from the sky into a valley of flowers.
-- Golden hour turns into sunset, then a blue night with stars and a rising moon.
-- 950 real flowers (rose, peony, tulip, ranunculus, marigold, lotus, lavender, mogra) each turn into a **glowing night twin**.
-- 200,000 blades of grass grow in tufts.
-- At the end the **fireflies fly in and write "for you"** in the air, with little glowing hearts.
+An interactive 3D flower garden built with **React + Three.js (React Three Fiber) + GSAP**.
 
-Made by **Akash**
+🌐 **Live Website:** [https://1227akash.github.io/The-garden/](https://1227akash.github.io/The-garden/)
 
-## Run it (VS Code)
-You need **Node.js 18+** (https://nodejs.org).
+---
+
+## ✨ Features
+- **Blooming Flower Preloader:** Smooth dark night-garden loading screen while 3D textures and shaders prepare.
+- **Automatic 20s Reel on Start:** Spirals down from the sky into a valley of 950+ procedural flowers, transitions from golden hour → sunset → moonlit night, and ends with fireflies writing **"for you"** in the air.
+- **Glassmorphic Controls:** After the reel finishes, 3 transparent glass buttons appear:
+  - **🔊 Sound On / Off** (nature ambience on by default)
+  - **▶ Play Reel** (replay the 20s cinematic reel anytime)
+  - **🌸 Explore Garden** (free-roam 3D mode)
+- **Interactive Explore Mode:** Drag/rotate in any direction, pan, pinch-to-zoom (`OrbitControls`), and tap anywhere for glowing firefly sparkle bursts.
+- **Smooth 60–120 FPS:** Adaptive quality (`?q=low` default for smooth mobile & laptop performance; use `?q=medium` or `?q=high` for maximum detail).
+
+---
+
+## 🚀 Run Locally
 
 ```bash
-cd her-garden
 npm install
 npm run dev
 ```
 
-Then open one of these in Chrome:
+Open `http://localhost:5173/` in your browser.
 
-| Link | What you see |
-|---|---|
-| http://localhost:5173/?reel&code | the reel exactly as posted: garden on top, code typing below |
-| http://localhost:5173/?reel | the reel full screen, no code editor |
-| http://localhost:5173/ | the interactive garden: scroll to walk, click a flower |
+---
 
-The reel plays by itself and loops every 20 seconds.
-Add `&q=medium` or `&q=low` to the link if your laptop is slow, for example `http://localhost:5173/?reel&code&q=medium`.
-
-## Make it yours ✏️
-| What to change | Where |
-|---|---|
-| The words the fireflies write | `src/night/FireflyHearts.jsx`, `text = 'for you'` (try her name!) |
-| The POV text at the start | `src/night/Reel.jsx`, `ReelOverlay` |
-| Day/night timing, colours | `src/night/tod.js` (`todAt`) |
-| The camera move (spiral, orbits) | `src/night/Reel.jsx`, `camPose` |
-| The code that types under the video | `src/night/CodeEditor.jsx`, `SNIPS` |
-| The flowers | `public/night/daynight-atlas.png` (each flower: day image + night twin) |
-
-## Export it as an MP4 (optional)
-Keep `npm run dev` running, then in a second terminal:
-```bash
-pip install playwright imageio-ffmpeg
-playwright install chromium
-python render.py
-```
-You get `her_garden_reel.mp4` (1080×1920, 30 fps).
-
-## Files
-- `src/night/`: the reel
-  - `Reel.jsx`: camera, timeline and titles
-  - `tod.js`: time of day
-  - `DayNightFlowers.jsx`: the day flowers and their night twins
-  - `RealGrass.jsx`: the grass
-  - `FireflyHearts.jsx`: the fireflies, hearts and "for you"
-  - `NightGrade.jsx`: the moonlight colour grade
-  - `CodeEditor.jsx`: the typing code
-- `src/world/`, `src/garden/`: the valley (terrain, sky, sprites, photo flowers)
+Made by **Akash**
