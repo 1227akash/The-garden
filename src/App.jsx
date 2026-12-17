@@ -73,8 +73,8 @@ export default function App() {
       <div style={{ position: 'fixed', inset: 0 }}>
       <Canvas
         frameloop="always"
-        shadows={!isMobile}
-        dpr={[1, isMobile ? 1 : 1.35]}
+        shadows={false}
+        dpr={[1, 1]}
         gl={{ preserveDrawingBuffer: REEL, antialias: false, powerPreference: 'high-performance', toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 1.05 }}
         camera={{ fov: 55, near: 0.05, far: 2000, position: [26, 46, 118] }}
       >
