@@ -1,4 +1,4 @@
-# 🌸 Her Garden: "she loves flowers… so I coded her a garden that never wilts"
+# 🌸 
 
 A 20-second 3D reel made **entirely with code**: React + Three.js (React Three Fiber).
 
