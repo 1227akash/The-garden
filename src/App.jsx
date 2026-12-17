@@ -1,4 +1,4 @@
-import { Suspense } from 'react'
+import { Suspense, useEffect, useState } from 'react'
 import { Canvas } from '@react-three/fiber'
 import { OrbitControls } from '@react-three/drei'
 import * as THREE from 'three'
@@ -12,11 +12,18 @@ import { ReelOverlay } from './night/Reel'
 const quality = new URLSearchParams(window.location.search).get('q') || 'high'
 
 export default function App() {
+  const [exploring, setExploring] = useState(false)
+
+  useEffect(() => {
+    const timer = setTimeout(() => setExploring(true), 20000)
+    return () => clearTimeout(timer)
+  }, [])
+
   return (
     <>
       <div style={{ position: 'fixed', inset: 0 }}>
       <Canvas
-        frameloop={REEL ? 'never' : 'always'}
+        frameloop="always"
         shadows
         dpr={[1, quality === 'low' ? 1.25 : 1.75]}
         gl={{ preserveDrawingBuffer: REEL, antialias: false, powerPreference: 'high-performance', toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 1.05 }}
@@ -24,7 +31,7 @@ export default function App() {
       >
         <Suspense fallback={null}>
           <World quality={quality} />
-          {!REEL && (
+          {exploring && (
             <OrbitControls
               enableDamping
               dampingFactor={0.05}
@@ -39,8 +46,31 @@ export default function App() {
         </Suspense>
       </Canvas>
       </div>
-      {!REEL && <TouchSparkles />}
-      {REEL ? <ReelOverlay /> : <Overlay />}
+      {exploring && <TouchSparkles />}
+      {!exploring && (
+        <button
+          onClick={() => setExploring(true)}
+          style={{
+            position: 'fixed',
+            bottom: 24,
+            right: 20,
+            zIndex: 60,
+            padding: '10px 18px',
+            borderRadius: 999,
+            border: '1px solid rgba(255,255,255,0.28)',
+            background: 'rgba(10, 12, 18, 0.55)',
+            color: '#fff',
+            fontFamily: 'Manrope, sans-serif',
+            fontSize: 13,
+            fontWeight: 600,
+            backdropFilter: 'blur(8px)',
+            cursor: 'pointer',
+          }}
+        >
+          Explore Garden →
+        </button>
+      )}
+      {!exploring && REEL ? <ReelOverlay /> : <Overlay />}
     </>
   )
 }
