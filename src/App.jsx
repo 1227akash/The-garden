@@ -1,8 +1,10 @@
 import { Suspense } from 'react'
 import { Canvas } from '@react-three/fiber'
+import { OrbitControls } from '@react-three/drei'
 import * as THREE from 'three'
 import World from './World'
 import Overlay from './ui/Overlay'
+import { TouchSparkles } from './ui/TouchSparkles'
 import { REEL, CODE, SCENE_H } from './night/tod'
 import { CodeEditor } from './night/CodeEditor'
 import { ReelOverlay } from './night/Reel'
@@ -23,9 +25,22 @@ export default function App() {
       >
         <Suspense fallback={null}>
           <World quality={quality} />
+          {!REEL && (
+            <OrbitControls
+              enableDamping
+              dampingFactor={0.05}
+              enablePan
+              enableZoom
+              enableRotate
+              minDistance={2}
+              maxDistance={160}
+              maxPolarAngle={Math.PI * 0.48}
+            />
+          )}
         </Suspense>
       </Canvas>
       </div>
+      {!REEL && <TouchSparkles />}
       {CODE && <><style>{'html,body,#root{background:#000 !important}'}</style><CodeEditor /></>}
       {REEL ? <ReelOverlay /> : <Overlay />}
     </>
